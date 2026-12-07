@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Waste Management and Cleanliness System</title>
+<style>
+:root{--g:#2e7d32;--g2:#e8f5e9;--bg:#f3f6f4;--card:#fff;--tx:#1b2a1f;--mu:#667568;--bd:#dfe6e0;--wa:#f9a825;--er:#d32f2f;--bl:#1976d2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g:#66bb6a;--g2:#1e3322;--bg:#121a14;--card:#1a251d;--tx:#e6efe8;--mu:#9bb09f;--bd:#2b3a2f;color-scheme:dark}}
+:root[data-theme="dark"]{--g:#66bb6a;--g2:#1e3322;--bg:#121a14;--card:#1a251d;--tx:#e6efe8;--mu:#9bb09f;--bd:#2b3a2f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:flex;min-height:100vh}
+.side{width:240px;background:var(--card);border-right:1px solid var(--bd);padding:16px 10px;position:sticky;top:0;height:100vh;overflow:auto;flex-shrink:0;transition:transform .25s}
+.brand{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--g);padding:4px 10px 14px}
+.nav{display:flex;gap:10px;align-items:center;width:100%;padding:9px 12px;border:0;background:none;border-radius:10px;cursor:pointer;color:var(--mu);text-align:left;transition:.15s}
+.nav:hover{background:var(--g2)}.nav.on{background:var(--g);color:#fff}
+main{flex:1;min-width:0}
+.top{display:flex;align-items:center;gap:10px;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.top h2{margin:0;font-size:18px;flex:1}.menu{display:none}
+.content{padding:20px;max-width:1100px;margin:auto}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px;animation:fi .25s}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.grid .card{margin:0}
+.stat{display:flex;gap:12px;align-items:center}.stat .ic{background:var(--g2);color:var(--g);border-radius:12px;padding:10px;display:flex}
+.stat b{font-size:22px;display:block;line-height:1.1}.stat span{color:var(--mu);font-size:13px}
+h3{margin:0 0 10px;font-size:16px}p{margin:6px 0}.mu{color:var(--mu);font-size:13px}
+.btn{display:inline-flex;gap:6px;align-items:center;background:var(--g);color:#fff;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600;transition:.15s}
+.btn:hover{filter:brightness(1.1)}.btn.o{background:none;color:var(--g);border:1px solid var(--g)}.btn.s{padding:5px 10px;font-size:13px}.btn.r{background:var(--er)}
+.f{display:block;margin-bottom:10px}.f span{display:block;font-size:13px;color:var(--mu);margin-bottom:3px}.f em{color:var(--er);font-size:12px;font-style:normal}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--bd);border-radius:10px;background:var(--card)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--g);border-color:transparent}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:140px}.row .btn{flex:0 0 auto}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--g2);color:var(--g)}
+.badge.Pending,.badge.Almost{background:#fff3cd;color:#8a6100}.badge.Progress,.badge.Assigned,.badge.Confirmed,.badge.Half{background:#e3f0ff;color:#0d5fb3}.badge.Full,.badge.Cancelled{background:#fde4e4;color:#b71c1c}
+.bar{height:10px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;transition:width .6s}
+.item{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}.item .body{flex:1;min-width:200px}
+.thumb{width:84px;height:84px;border-radius:10px;object-fit:cover;background:var(--g2);display:flex;align-items:center;justify-content:center;color:var(--g)}
+.img input{padding:6px}.img img{margin-top:6px;max-height:120px;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd)}.sc{overflow-x:auto}
+.auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(160deg,var(--g2),var(--bg))}.auth .card{width:100%;max-width:400px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--g);color:#fff;padding:10px 18px;border-radius:10px;z-index:30;box-shadow:0 4px 16px #0004}.toast.err{background:var(--er)}
+.modal{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}.modal .card{max-width:380px;width:100%}
+.alert{background:#fff3cd;color:#7a5600;border-radius:10px;padding:8px 12px;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.cb{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px}.cb .bar{flex:1}.cb span:first-child{width:130px}
+.scrim{display:none}
+@media(max-width:860px){.side{position:fixed;z-index:15;transform:translateX(-100%);top:0;padding-top:calc(16px + env(safe-area-inset-top,0px))}.side.open{transform:none}.menu{display:flex}.scrim.on{display:block;position:fixed;inset:0;background:#0006;z-index:10}.content{padding:14px}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<script type="text/babel">
+const {useState,useEffect,useContext,createContext}=React;
+const K='swm_db_v1',Ctx=createContext(),useApp=()=>useContext(Ctx);
+const P={home:'M3 10.5 12 3l9 7.5V21H3z',alert:'M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',trash:'M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14',truck:'M1 6h13v10H1zM14 10h4l3 3v3h-7',recycle:'M7 19H4l3-5M17 5l3 5-4 1M9 5l3-3 3 3M12 2v8',shop:'M3 4h18l-2 6H5zM5 10v10h14V10',drop:'M12 2s7 7 7 12a7 7 0 0 1-14 0c0-5 7-12 7-12z',book:'M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-7v16h7z',award:'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 14 7 22l5-3 5 3-1.5-8',bell:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4',users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9',leaf:'M11 20A7 7 0 0 1 4 13c0-6 6-10 16-10 0 10-4 17-9 17zM4 21c3-6 6-9 10-11',menu:'M3 6h18M3 12h18M3 18h18',plus:'M12 5v14M5 12h14',out:'M9 21H5V3h4M16 17l5-5-5-5M21 12H9',user:'M20 21a8 8 0 0 0-16 0M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',phone:'M22 17v3a2 2 0 0 1-2 2A19 19 0 0 1 2 4a2 2 0 0 1 2-2h3l2 5-2 1a14 14 0 0 0 6 6l1-2z',pin:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',chart:'M3 3v18h18M7 15v3M12 10v8M17 6v12',check:'M20 6 9 17l-5-5'};
+const I=({n,s=18})=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={P[n]}/></svg>;
+const uid=()=>Math.random().toString(36).slice(2,9),day=(o=0)=>new Date(Date.now()+o*864e5).toISOString().slice(0,10);
+const CC=['Garbage dumping','Overflowing bin','Blocked drainage','Stagnant water','Plastic waste','Other'],DC=['Blocked drain','Overflowing drain','Open drain cover','Stagnant water','Other'];
+const LOCS=['Church Area Main Road','Near St. Mary Church','Chalavapeta Market Lane','Narsapur Bus Stand Road','Primary School Gate','Canal Bank Road'];
+const WT=['Wet waste','Dry waste','Plastic','E-waste','Mixed'],MC=['Plastic bottles','Newspapers','Cardboard','Metal','Glass bottles','Other reusable items'];
+const ACT={'Waste segregation':10,'Recycling drop-off':15,'Street cleanup drive':25,'Composting at home':15},WORK=['Ramesh (Sanitation)','Durga (Sanitation)','Kishore (Driver)'];
+const note=(d,u,m)=>d.notes.push({id:uid(),uid:u,msg:m,date:day(),read:[]});
+const bst=l=>l<20?'Empty':l<60?'Half Full':l<80?'Almost Full':'Full',bcol=l=>l>=80?'#d32f2f':l>=60?'#f9a825':'#43a047';
+function seed(){return{session:null,
+users:[{id:'a1',name:'Admin (Gram Panchayat)',email:'admin@csp.in',pass:'admin123',role:'admin',phone:'9000000001',address:'Narsapur',points:0,joined:day(-60)},
+{id:'u1',name:'Lakshmi Devi',email:'resident@csp.in',pass:'123456',role:'resident',phone:'9848011111',address:'Church Area, Chalavapeta',points:85,joined:day(-40)},
+{id:'u2',name:'Ravi Kumar',email:'ravi@csp.in',pass:'123456',role:'resident',phone:'9848022222',address:'Chalavapeta Market Lane',points:120,joined:day(-35)},
+{id:'u3',name:'Sai Teja',email:'sai@csp.in',pass:'123456',role:'resident',phone:'9848033333',address:'Narsapur Bus Stand Road',points:60,joined:day(-20)}],
+reports:[{id:'r1',uid:'u1',type:'complaint',cat:'Garbage dumping',desc:'Garbage dumped near the church wall for three days.',loc:'Near St. Mary Church',img:'',status:'Pending',date:day(-2)},
+{id:'r2',uid:'u2',type:'complaint',cat:'Overflowing bin',desc:'Market lane bin overflowing, plastic spread on road.',loc:'Chalavapeta Market Lane',img:'',status:'In Progress',date:day(-4)},
+{id:'r3',uid:'u3',type:'complaint',cat:'Stagnant water',desc:'Water stagnant after rain near school gate, mosquito risk.',loc:'Primary School Gate',img:'',status:'Resolved',date:day(-9),paid:1},
+{id:'r4',uid:'u1',type:'drain',cat:'Blocked drain',desc:'Drain blocked with plastic covers and silt on Church Area road.',loc:'Church Area Main Road',img:'',status:'Pending',date:day(-1)},
+{id:'r5',uid:'u2',type:'drain',cat:'Overflowing drain',desc:'Drain overflowing onto the road near canal bank.',loc:'Canal Bank Road',img:'',status:'In Progress',date:day(-5)}],
+bins:[{id:'b1',name:'Church Area Junction',loc:'Church Area Main Road',level:84,collect:'Pending'},{id:'b2',name:'St. Mary Church Gate',loc:'Near St. Mary Church',level:45,collect:'Collected today'},{id:'b3',name:'Chalavapeta Market',loc:'Chalavapeta Market Lane',level:72,collect:'Scheduled'},{id:'b4',name:'Bus Stand Road',loc:'Narsapur Bus Stand Road',level:15,collect:'Collected today'},{id:'b5',name:'Primary School',loc:'Primary School Gate',level:58,collect:'Scheduled'}],
+pickups:[{id:'p1',uid:'u1',waste:'Dry waste',date:day(1),loc:'Church Area, Chalavapeta',status:'Confirmed',who:'Durga (Sanitation)'},{id:'p2',uid:'u2',waste:'Wet waste',date:day(2),loc:'Chalavapeta Market Lane',status:'Pending',who:''},{id:'p3',uid:'u3',waste:'Plastic',date:day(-3),loc:'Bus Stand Road',status:'Completed',who:'Kishore (Driver)',paid:1}],
+listings:[{id:'l1',uid:'u2',name:'Plastic bottles (clean)',cat:'Plastic bottles',qty:'40 pcs',price:80,loc:'Chalavapeta Market Lane',contact:'9848022222',img:'',sold:false,date:day(-3)},{id:'l2',uid:'u1',name:'Old newspapers',cat:'Newspapers',qty:'12 kg',price:96,loc:'Church Area',contact:'9848011111',img:'',sold:false,date:day(-2)},{id:'l3',uid:'u3',name:'Cardboard boxes',cat:'Cardboard',qty:'15 pcs',price:60,loc:'Bus Stand Road',contact:'9848033333',img:'',sold:true,date:day(-8)},{id:'l4',uid:'u1',name:'Glass bottles',cat:'Glass bottles',qty:'25 pcs',price:100,loc:'Church Area',contact:'9848011111',img:'',sold:false,date:day(-1)}],
+acts:[{id:'c1',uid:'u2',type:'Street cleanup drive',note:'Cleaned canal bank with neighbours',status:'Verified',date:day(-6)}],
+notes:[{id:'n1',uid:'all',msg:'Alert: Church Area Junction bin reached 84% capacity',date:day(),read:[]},{id:'n2',uid:'u1',msg:'Your pickup request for Dry waste is confirmed',date:day(-1),read:[]}]}}
+function tick(d){const c=d.bins.filter(b=>b.level<100);if(!c.length)return;const b=c[Math.floor(Math.random()*c.length)],o=b.level;b.level=Math.min(100,o+2+Math.floor(Math.random()*5));if(o<80&&b.level>=80){b.collect='Pending';note(d,'all',`Alert: ${b.name} bin reached ${b.level}% capacity`)}}
+const Badge=({s})=><span className={'badge '+(s||'').split(' ')[0]}>{s}</span>;
+const F=({l,e,children})=><label className="f"><span>{l}</span>{children}{e&&<em>{e}</em>}</label>;
+const Stat=({n,l,v})=><div className="card stat"><div className="ic"><I n={n} s={22}/></div><div><b>{v}</b><span>{l}</span></div></div>;
+const Bar=({v})=><div className="bar"><i style={{width:v+'%',background:bcol(v)}}/></div>;
+const Bars=({rows})=>{const m=Math.max(1,...rows.map(r=>r[1]));return rows.map(r=><div className="cb" key={r[0]}><span>{r[0]}</span><div className="bar"><i style={{width:r[1]/m*100+'%',background:'var(--g)'}}/></div><span style={{width:24}}>{r[1]}</span></div>)};
+const Modal=({onClose,children})=><div className="modal" onClick={onClose}><div className="card" onClick={e=>e.stopPropagation()}>{children}<button className="btn o s" onClick={onClose}>Close</button></div></div>;
+const Thumb=({v})=>v?<img className="thumb" src={v} alt="upload"/>:<div className="thumb"><I n="leaf" s={28}/></div>;
+function Img({v,set}){const pick=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,480/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);set(c.toDataURL('image/jpeg',.7))};im.src=r.result};r.readAsDataURL(f)};
+return <div className="img"><input type="file" accept="image/*" onChange={pick}/>{v&&<img src={v} alt="preview"/>}</div>}
+const Filter=({q,setQ,st,setSt,opts})=><div className="row" style={{marginBottom:12}}><input placeholder="Search..." value={q} onChange={e=>setQ(e.target.value)}/>{opts&&<select value={st} onChange={e=>setSt(e.target.value)}>{['All',...opts].map(o=><option key={o}>{o}</option>)}</select>}</div>;
+const uname=(db,id)=>(db.users.find(u=>u.id===id)||{name:'Unknown'}).name;
+const pts=(d,id,n)=>{const u=d.users.find(x=>x.id===id);if(u)u.points+=n};
+
+function Auth(){const {db,up,toast}=useApp();const [m,setM]=useState('login'),[role,setRole]=useState('resident'),[f,setF]=useState({name:'',email:'',phone:'',pass:'',pass2:''}),[er,setEr]=useState({});
+const s=k=>e=>setF({...f,[k]:e.target.value});
+const go=e=>{e.preventDefault();const x={},em=f.email.trim().toLowerCase();
+if(!/^\S+@\S+\.\S+$/.test(em))x.email='Enter a valid email';if(f.pass.length<6)x.pass='Minimum 6 characters';
+if(m==='register'){if(f.name.trim().length<2)x.name='Name is required';if(!/^\d{10}$/.test(f.phone))x.phone='Enter 10-digit phone';if(f.pass!==f.pass2)x.pass2='Passwords do not match';if(db.users.some(u=>u.email===em))x.email='Email already registered'}
+setEr(x);if(Object.keys(x).length)return toast('Please fix the errors','err');
+if(m==='login'){const u=db.users.find(u=>u.email===em&&u.pass===f.pass);if(!u||u.role!==role)return toast('Invalid credentials for '+role+' login','err');up(d=>{d.session=u.id});}
+else{const id=uid();up(d=>{d.users.push({id,name:f.name.trim(),email:em,pass:f.pass,role:'resident',phone:f.phone,address:'Church Area, Chalavapeta',points:0,joined:day()});d.session=id});toast('Registration successful')}};
+return <div className="auth"><form className="card" onSubmit={go}><div className="brand"><I n="leaf" s={26}/>Smart Waste Management</div><p className="mu">Church Area, Chalavapeta, Narsapur, Andhra Pradesh</p>
+<div className="tabs">{['login','register'].map(t=><button type="button" key={t} className={'btn s '+(m===t?'':'o')} onClick={()=>{setM(t);setEr({})}}>{t==='login'?'Login':'Register'}</button>)}</div>
+{m==='login'&&<div className="tabs">{['resident','admin'].map(t=><button type="button" key={t} className={'btn s '+(role===t?'':'o')} onClick={()=>setRole(t)}>{t==='admin'?'Admin':'Resident'}</button>)}</div>}
+{m==='register'&&<><F l="Full name" e={er.name}><input value={f.name} onChange={s('name')}/></F><F l="Phone" e={er.phone}><input value={f.phone} onChange={s('phone')} inputMode="numeric"/></F></>}
+<F l="Email" e={er.email}><input value={f.email} onChange={s('email')}/></F><F l="Password" e={er.pass}><input type="password" value={f.pass} onChange={s('pass')}/></F>
+{m==='register'&&<F l="Confirm password" e={er.pass2}><input type="password" value={f.pass2} onChange={s('pass2')}/></F>}
+<button className="btn" style={{width:'100%',justifyContent:'center'}}>{m==='login'?'Login':'Create account'}</button>
+{m==='login'&&<p className="mu">Demo: resident@csp.in / 123456 or admin@csp.in / admin123 <button type="button" className="btn o s" onClick={()=>{setRole(role);setF({...f,email:role==='admin'?'admin@csp.in':'resident@csp.in',pass:role==='admin'?'admin123':'123456'})}}>Fill</button></p>}</form></div>}
+
+function Dash(){const {db,me,go}=useApp();const adm=me.role==='admin',R=db.reports,my=R.filter(r=>r.uid===me.id),full=db.bins.filter(b=>b.level>=80);
+const cnt=(a,k,v)=>a.filter(x=>x[k]===v).length;
+return <>{full.map(b=><div className="alert" key={b.id}><I n="alert"/>{b.name} is {b.level}% full. {b.collect}</div>)}
+{adm?<><div className="grid"><Stat n="users" l="Registered residents" v={db.users.filter(u=>u.role==='resident').length}/><Stat n="alert" l="Open complaints" v={R.filter(r=>r.type==='complaint'&&r.status!=='Resolved').length}/><Stat n="truck" l="Pending pickups" v={cnt(db.pickups,'status','Pending')}/><Stat n="trash" l="Bins at 80%+" v={full.length}/><Stat n="shop" l="Active listings" v={db.listings.filter(l=>!l.sold).length}/><Stat n="drop" l="Open drain reports" v={R.filter(r=>r.type==='drain'&&r.status!=='Resolved').length}/></div>
+<div className="grid g2" style={{marginTop:14}}><div className="card"><h3>Reports by status</h3><Bars rows={['Pending','In Progress','Resolved'].map(s=>[s,cnt(R,'status',s)])}/></div><div className="card"><h3>Reports by category</h3><Bars rows={[...new Set(R.map(r=>r.cat))].map(c=>[c,cnt(R,'cat',c)])}/></div>
+<div className="card"><h3>Pickups by waste type</h3><Bars rows={WT.map(w=>[w,cnt(db.pickups,'waste',w)])}/></div><div className="card"><h3>Dustbin fill levels (%)</h3><Bars rows={db.bins.map(b=>[b.name,b.level])}/></div></div></>
+:<><div className="grid"><Stat n="alert" l="Complaints submitted" v={my.length}/><Stat n="bell" l="Pending complaints" v={cnt(my,'status','Pending')}/><Stat n="truck" l="Pickups completed" v={db.pickups.filter(p=>p.uid===me.id&&p.status==='Completed').length}/><Stat n="recycle" l="Recycling listings" v={db.listings.filter(l=>l.uid===me.id).length}/><Stat n="award" l="Reward points" v={me.points}/></div>
+<div className="card" style={{marginTop:14}}><h3>Smart dustbin status</h3>{db.bins.slice(0,4).map(b=><p key={b.id} className="cb"><span style={{width:150}}>{b.name}</span><Bar v={b.level}/><Badge s={bst(b.level)}/></p>)}</div>
+<div className="card"><h3>Quick actions</h3><div className="row">{[['Report garbage','complaints','alert'],['Request pickup','pickups','truck'],['Sell recyclables','market','shop'],['Report drain','drains','drop']].map(a=><button key={a[1]} className="btn o" onClick={()=>go(a[1])}><I n={a[2]}/>{a[0]}</button>)}</div></div></>}</>}
+
+function Reports({type}){const {db,up,toast,me}=useApp();const cats=type==='drain'?DC:CC,e0={cat:cats[0],desc:'',loc:'',img:''},adm=me.role==='admin',lbl=type==='drain'?'drainage report':'complaint';
+const [f,setF]=useState(e0),[er,setEr]=useState({}),[q,setQ]=useState(''),[st,setSt]=useState('All');const set=k=>e=>setF({...f,[k]:e&&e.target?e.target.value:e});
+const sub=e=>{e.preventDefault();const x={};if(f.desc.trim().length<10)x.desc='Describe the problem (min 10 characters)';if(!f.loc.trim())x.loc='Location is required';setEr(x);if(Object.keys(x).length)return toast('Please fix the errors','err');
+up(d=>{d.reports.push({id:uid(),uid:me.id,type,...f,desc:f.desc.trim(),status:'Pending',date:day()});pts(d,me.id,10);note(d,'admin',`New ${lbl} from ${me.name}: ${f.cat}`);note(d,me.id,`Your ${lbl} was submitted (+10 points)`)});setF(e0);toast('Submitted successfully')};
+const chg=(r,s)=>{up(d=>{const x=d.reports.find(y=>y.id===r.id);x.status=s;note(d,x.uid,`Your ${x.cat} report at ${x.loc} is now ${s}`);if(s==='Resolved'&&!x.paid){x.paid=1;pts(d,x.uid,20)}});toast('Status updated')};
+const rows=db.reports.filter(r=>r.type===type&&(adm||r.uid===me.id)&&(st==='All'||r.status===st)&&(r.desc+r.loc+r.cat).toLowerCase().includes(q.toLowerCase())).reverse();
+return <>{!adm&&<form className="card" onSubmit={sub}><h3>New {lbl}</h3><div className="row"><F l="Category"><select value={f.cat} onChange={set('cat')}>{cats.map(c=><option key={c}>{c}</option>)}</select></F><F l="Location" e={er.loc}><input list="locs" value={f.loc} onChange={set('loc')} placeholder="Select or type"/></F></div>
+<datalist id="locs">{LOCS.map(l=><option key={l} value={l}/>)}</datalist><F l="Description" e={er.desc}><textarea rows="3" value={f.desc} onChange={set('desc')}/></F><F l="Photograph"><Img v={f.img} set={set('img')}/></F><button className="btn"><I n="plus"/>Submit</button></form>}
+<Filter q={q} setQ={setQ} st={st} setSt={setSt} opts={['Pending','In Progress','Resolved']}/>
+{rows.map(r=><div className="card item" key={r.id}><Thumb v={r.img}/><div className="body"><b>{r.cat}</b> <Badge s={r.status}/><p>{r.desc}</p><p className="mu"><I n="pin" s={13}/> {r.loc} · {r.date}{adm&&' · '+uname(db,r.uid)}</p></div>
+{adm&&<select style={{width:140}} value={r.status} onChange={e=>chg(r,e.target.value)}>{['Pending','In Progress','Resolved'].map(s=><option key={s}>{s}</option>)}</select>}</div>)}{!rows.length&&<p className="mu">No records found.</p>}</>}
+
+function Bins(){const {db,up,toast,me}=useApp();const adm=me.role==='admin';
+const act=(b,c,lv)=>{up(d=>{const x=d.bins.find(y=>y.id===b.id);x.collect=c;if(lv!=null)x.level=lv;note(d,'all',`${x.name}: ${c}`)});toast('Bin updated')};
+return <><p className="mu">Live readings are simulated and update every few seconds. Alert triggers at 80%.</p><div className="grid g2">{db.bins.map(b=><div className="card" key={b.id}><div className="row" style={{justifyContent:'space-between'}}><b>{b.name}</b><Badge s={bst(b.level)}/></div><p className="mu"><I n="pin" s={13}/> {b.loc}</p><Bar v={b.level}/><p><b>{b.level}%</b> · Collection: {b.collect}</p>{b.level>=80&&<div className="alert"><I n="alert"/>Needs immediate collection</div>}
+{adm&&<div className="row"><button className="btn s o" onClick={()=>act(b,'Team dispatched')}>Dispatch team</button><button className="btn s" onClick={()=>act(b,'Collected today',5)}>Mark collected</button></div>}</div>)}</div></>}
+
+function Seg(){const B=({t,c,ex,txt})=><div className="card" style={{borderTop:'4px solid '+c}}><h3>{t}</h3><p><b>Examples:</b> {ex}</p><p>{txt}</p></div>;
+return <><div className="grid g2"><B t="Wet waste (green bin)" c="#43a047" ex="vegetable peels, leftover food, tea leaves, flowers, garden leaves" txt="Compost it: layer wet waste with dry leaves in a pit or pot, keep it moist, turn weekly, and in 45 to 60 days you get compost for plants."/><B t="Dry waste (blue bin)" c="#1976d2" ex="plastic bottles, paper, cardboard, metal tins, glass, cloth" txt="Recycle it: rinse and dry, sort by material, then sell via the Recycling Marketplace or hand over to collectors."/></div>
+<div className="card"><h3>Simple rules</h3><p>1. Keep wet and dry waste separate at home. 2. Never throw waste into drains. 3. Keep hazardous items such as batteries and e-waste apart.</p></div></>}
+
+function Pickups(){const {db,up,toast,me}=useApp();const adm=me.role==='admin',e0={waste:WT[0],date:'',loc:'',note:''};const [f,setF]=useState(e0),[er,setEr]=useState({}),[q,setQ]=useState(''),[st,setSt]=useState('All');const set=k=>e=>setF({...f,[k]:e.target.value});
+const sub=e=>{e.preventDefault();const x={};if(!f.date||f.date<day())x.date='Choose today or a future date';if(!f.loc.trim())x.loc='Pickup location is required';setEr(x);if(Object.keys(x).length)return toast('Please fix the errors','err');
+up(d=>{d.pickups.push({id:uid(),uid:me.id,...f,status:'Pending',who:''});note(d,'admin',`New pickup request from ${me.name} (${f.waste})`)});setF(e0);toast('Pickup requested')};
+const chg=(p,k,v)=>{up(d=>{const x=d.pickups.find(y=>y.id===p.id);x[k]=v;if(k==='status'){note(d,x.uid,`Your ${x.waste} pickup on ${x.date} is ${v}`);if(v==='Completed'&&!x.paid){x.paid=1;pts(d,x.uid,5)}}else note(d,x.uid,`${v} assigned to your pickup`)});toast('Pickup updated')};
+const rows=db.pickups.filter(p=>(adm||p.uid===me.id)&&(st==='All'||p.status===st)&&(p.waste+p.loc).toLowerCase().includes(q.toLowerCase()));
+return <>{!adm&&<form className="card" onSubmit={sub}><h3>Request waste pickup</h3><div className="row"><F l="Waste type"><select value={f.waste} onChange={set('waste')}>{WT.map(w=><option key={w}>{w}</option>)}</select></F><F l="Preferred date" e={er.date}><input type="date" min={day()} value={f.date} onChange={set('date')}/></F></div><F l="Pickup location" e={er.loc}><input value={f.loc} onChange={set('loc')} placeholder="House no., street, Church Area"/></F><button className="btn"><I n="truck"/>Request</button></form>}
+<Filter q={q} setQ={setQ} st={st} setSt={setSt} opts={['Pending','Confirmed','Assigned','Completed','Cancelled']}/>
+{rows.map(p=><div className="card item" key={p.id}><div className="body"><b>{p.waste}</b> <Badge s={p.status}/><p className="mu">{p.date} · {p.loc}{adm&&' · '+uname(db,p.uid)}</p>{p.who&&<p className="mu">Assigned: {p.who}</p>}</div>
+{adm&&<div className="row" style={{maxWidth:340}}><select value={p.status} onChange={e=>chg(p,'status',e.target.value)}>{['Pending','Confirmed','Assigned','Completed','Cancelled'].map(s=><option key={s}>{s}</option>)}</select><select value={p.who} onChange={e=>chg(p,'who',e.target.value)}><option value="">Assign to...</option>{WORK.map(w=><option key={w}>{w}</option>)}</select></div>}</div>)}{!rows.length&&<p className="mu">No requests found.</p>}</>}
+
+function Market(){const {db,up,toast,me}=useApp();const adm=me.role==='admin',e0={name:'',cat:MC[0],qty:'',price:'',loc:'',contact:me.phone||'',img:''};
+const [f,setF]=useState(e0),[er,setEr]=useState({}),[q,setQ]=useState(''),[cat,setCat]=useState('All'),[ct,setCt]=useState(null),[show,setShow]=useState(false);const set=k=>e=>setF({...f,[k]:e&&e.target?e.target.value:e});
+const sub=e=>{e.preventDefault();const x={};if(f.name.trim().length<3)x.name='Item name is required';if(!f.qty.trim())x.qty='Quantity is required';if(f.price===''||+f.price<0)x.price='Enter expected price';if(!f.loc.trim())x.loc='Location is required';if(!/^\d{10}$/.test(f.contact))x.contact='10-digit contact number';setEr(x);if(Object.keys(x).length)return toast('Please fix the errors','err');
+up(d=>{d.listings.push({id:uid(),uid:me.id,...f,price:+f.price,sold:false,date:day()});pts(d,me.id,15);note(d,me.id,`Your listing "${f.name}" is published (+15 points)`);note(d,'admin',`New marketplace listing: ${f.name}`)});setF(e0);setShow(false);toast('Listing published')};
+const sold=l=>{up(d=>{const x=d.listings.find(y=>y.id===l.id);x.sold=true;note(d,x.uid,`Listing "${x.name}" marked as sold`)});toast('Marked as sold')};
+const del=l=>{up(d=>{d.listings=d.listings.filter(y=>y.id!==l.id);note(d,l.uid,`Listing "${l.name}" was removed by admin`)});toast('Listing removed')};
+const rows=db.listings.filter(l=>(cat==='All'||l.cat===cat)&&(l.name+l.loc).toLowerCase().includes(q.toLowerCase()));
+return <>{!adm&&<button className="btn" style={{marginBottom:12}} onClick={()=>setShow(!show)}><I n="plus"/>{show?'Hide form':'List an item'}</button>}
+{show&&<form className="card" onSubmit={sub}><h3>New listing</h3><div className="row"><F l="Item name" e={er.name}><input value={f.name} onChange={set('name')}/></F><F l="Category"><select value={f.cat} onChange={set('cat')}>{MC.map(c=><option key={c}>{c}</option>)}</select></F></div><div className="row"><F l="Quantity" e={er.qty}><input value={f.qty} onChange={set('qty')} placeholder="e.g. 10 kg"/></F><F l="Expected price (Rs.)" e={er.price}><input type="number" min="0" value={f.price} onChange={set('price')}/></F></div><div className="row"><F l="Pickup location" e={er.loc}><input list="locs2" value={f.loc} onChange={set('loc')}/></F><F l="Contact number" e={er.contact}><input value={f.contact} onChange={set('contact')} inputMode="numeric"/></F></div><datalist id="locs2">{LOCS.map(l=><option key={l} value={l}/>)}</datalist><F l="Photograph"><Img v={f.img} set={set('img')}/></F><button className="btn">Publish</button></form>}
+<div className="row" style={{marginBottom:12}}><input placeholder="Search items..." value={q} onChange={e=>setQ(e.target.value)}/><select value={cat} onChange={e=>setCat(e.target.value)}>{['All',...MC].map(c=><option key={c}>{c}</option>)}</select></div>
+<div className="grid g2">{rows.map(l=><div className="card item" key={l.id} style={{opacity:l.sold?.6:1}}><Thumb v={l.img}/><div className="body"><b>{l.name}</b> {l.sold?<Badge s="Sold"/>:<Badge s={l.cat}/>}<p>{l.qty} · <b>Rs. {l.price}</b></p><p className="mu"><I n="pin" s={13}/> {l.loc} · by {uname(db,l.uid)}</p>
+<div className="row">{!l.sold&&<button className="btn s" onClick={()=>setCt(l)}><I n="phone" s={14}/>Contact</button>}{!l.sold&&(l.uid===me.id||adm)&&<button className="btn s o" onClick={()=>sold(l)}>Mark sold</button>}{adm&&<button className="btn s r" onClick={()=>del(l)}>Remove</button>}</div></div></div>)}</div>{!rows.length&&<p className="mu">No listings found.</p>}
+{ct&&<Modal onClose={()=>setCt(null)}><h3>Contact seller</h3><p><b>{uname(db,ct.uid)}</b> for {ct.name}</p><p><a href={'tel:'+ct.contact}>Call {ct.contact}</a></p><p className="mu">Demo contact option: in a real deployment this would open a chat or message.</p></Modal>}</>}
+
+const TOP=[['Waste segregation','Separate wet waste (food, leaves) from dry waste (plastic, paper, metal, glass) at the source. Use green and blue bins and keep hazardous items apart.'],['Plastic reduction','Carry a cloth bag, refuse single-use plastic covers, reuse containers and bottles, and never burn plastic.'],['Recycling','Clean and dry paper, plastic, glass and metal can be sold to collectors through the marketplace and turned into new products.'],['Compost preparation','Use a pot or pit. Add wet waste with an equal amount of dry leaves, keep damp not soggy, turn weekly. Ready in 45 to 60 days.'],['Responsible disposal','Hand waste to collection workers on schedule, never dump near churches, canals or drains, and wrap sanitary waste separately.'],['Cleanliness awareness','Organise monthly neighbourhood clean-up drives, report problems early, and teach children to keep the locality clean.']];
+function Learn(){const [o,setO]=useState(0);return TOP.map((t,i)=><div className="card" key={t[0]}><button className="nav" style={{fontWeight:600,color:'var(--tx)',padding:0}} onClick={()=>setO(o===i?-1:i)}><I n="book"/>{t[0]}</button>{o===i&&<p>{t[1]}</p>}</div>)}
+
+function Rewards(){const {db,up,toast,me}=useApp();const adm=me.role==='admin',[t,setT]=useState(Object.keys(ACT)[0]),[n,setN]=useState('');
+const mine=a=>db.acts.filter(x=>x.uid===a&&x.status==='Verified').length,cnt=(a,arr)=>arr.filter(x=>x.uid===a).length;
+const bd=[['Recycler',db.listings,1],['Segregator',db.pickups,1],['Reporter',db.reports,3]];
+const log=e=>{e.preventDefault();if(n.trim().length<5)return toast('Add a short note (min 5 characters)','err');up(d=>{d.acts.push({id:uid(),uid:me.id,type:t,note:n.trim(),status:'Pending',date:day()});note(d,'admin',`${me.name} logged: ${t}`)});setN('');toast('Activity submitted for verification')};
+const ver=a=>{up(d=>{const x=d.acts.find(y=>y.id===a.id);x.status='Verified';pts(d,x.uid,ACT[x.type]);note(d,x.uid,`Verified: ${x.type} (+${ACT[x.type]} points)`)});toast('Verified and points awarded')};
+return <><div className="grid g2">{!adm&&<div className="card"><h3>Your points: {me.points}</h3><div className="row">{bd.map(b=>{const on=cnt(me.id,b[1])>=b[2];return <span key={b[0]} className="badge" style={{opacity:on?1:.4,padding:'6px 12px'}}><I n="award" s={13}/> {b[0]}</span>})}<span className="badge" style={{opacity:me.points>=100?1:.4,padding:'6px 12px'}}><I n="leaf" s={13}/> Eco Hero</span></div><p className="mu">Verified activities: {mine(me.id)}</p></div>}
+<div className="card"><h3>Community ranking</h3>{[...db.users].filter(u=>u.role==='resident').sort((a,b)=>b.points-a.points).map((u,i)=><p key={u.id} className="row" style={{justifyContent:'space-between',flexWrap:'nowrap'}}><span>{i+1}. {u.name}</span><b>{u.points} pts</b></p>)}</div></div>
+{!adm&&<form className="card" onSubmit={log}><h3>Log a cleanliness activity</h3><div className="row"><select value={t} onChange={e=>setT(e.target.value)}>{Object.keys(ACT).map(a=><option key={a} value={a}>{a} (+{ACT[a]})</option>)}</select></div><F l="What did you do?"><input value={n} onChange={e=>setN(e.target.value)}/></F><button className="btn">Submit</button></form>}
+<div className="card"><h3>{adm?'Activities to verify':'Your activities'}</h3>{db.acts.filter(a=>adm||a.uid===me.id).map(a=><p key={a.id} className="row" style={{justifyContent:'space-between',flexWrap:'nowrap'}}><span>{a.type}: {a.note}{adm&&' ('+uname(db,a.uid)+')'}</span>{a.status==='Pending'&&adm?<button className="btn s" onClick={()=>ver(a)}>Verify</button>:<Badge s={a.status}/>}</p>)}</div></>}
+
+function Notes(){const {db,up,me}=useApp();const L=db.notes.filter(n=>n.uid===me.id||n.uid==='all'||(me.role==='admin'&&n.uid==='admin')).reverse();
+return <><button className="btn o s" style={{marginBottom:12}} onClick={()=>up(d=>d.notes.forEach(n=>{if(!n.read.includes(me.id))n.read.push(me.id)}))}><I n="check" s={14}/>Mark all read</button>{L.map(n=><div key={n.id} className="card" style={{borderLeft:'4px solid '+(n.read.includes(me.id)?'var(--bd)':'var(--g)')}}>{n.msg}<p className="mu">{n.date}</p></div>)}{!L.length&&<p className="mu">No notifications.</p>}</>}
+
+function Users(){const {db}=useApp();const [q,setQ]=useState('');return <><Filter q={q} setQ={setQ}/><div className="card sc"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Points</th><th>Joined</th></tr></thead><tbody>{db.users.filter(u=>(u.name+u.email).toLowerCase().includes(q.toLowerCase())).map(u=><tr key={u.id}><td>{u.name}</td><td>{u.email}</td><td>{u.phone}</td><td>{u.role}</td><td>{u.points}</td><td>{u.joined}</td></tr>)}</tbody></table></div></>}
+
+function Profile(){const {db,up,toast,me}=useApp();const [f,setF]=useState({name:me.name,phone:me.phone||'',address:me.address||''}),[er,setEr]=useState({});const s=k=>e=>setF({...f,[k]:e.target.value});
+const save=e=>{e.preventDefault();const x={};if(f.name.trim().length<2)x.name='Name is required';if(!/^\d{10}$/.test(f.phone))x.phone='Enter 10-digit phone';setEr(x);if(Object.keys(x).length)return toast('Please fix the errors','err');up(d=>{Object.assign(d.users.find(u=>u.id===me.id),f)});toast('Profile saved')};
+return <form className="card" onSubmit={save} style={{maxWidth:480}}><h3>{me.email} ({me.role})</h3><F l="Name" e={er.name}><input value={f.name} onChange={s('name')}/></F><F l="Phone" e={er.phone}><input value={f.phone} onChange={s('phone')}/></F><F l="Address"><input value={f.address} onChange={s('address')}/></F><button className="btn">Save</button></form>}
+
+const NAV={resident:[['dash','Dashboard','home'],['complaints','Complaints','alert'],['bins','Smart Dustbins','trash'],['seg','Wet and Dry Waste','recycle'],['pickups','Waste Pickup','truck'],['market','Recycling Market','shop'],['drains','Drainage','drop'],['learn','Awareness','book'],['rewards','Rewards','award'],['notes','Notifications','bell'],['profile','Profile','user']],
+admin:[['dash','Admin Dashboard','chart'],['users','Users','users'],['complaints','Complaints','alert'],['bins','Smart Dustbins','trash'],['pickups','Pickup Requests','truck'],['market','Marketplace','shop'],['drains','Drainage','drop'],['rewards','Rewards','award'],['notes','Notifications','bell'],['profile','Profile','user']]};
+const VIEW={dash:()=><Dash/>,complaints:()=><Reports type="complaint"/>,drains:()=><Reports type="drain"/>,bins:()=><Bins/>,seg:()=><Seg/>,pickups:()=><Pickups/>,market:()=><Market/>,learn:()=><Learn/>,rewards:()=><Rewards/>,notes:()=><Notes/>,users:()=><Users/>,profile:()=><Profile/>};
+
+function App(){const [db,setDB]=useState(()=>{try{const s=localStorage.getItem(K);if(s)return JSON.parse(s)}catch(e){}return seed()}),[tm,setTm]=useState(null),[page,setPage]=useState('dash'),[open,setOpen]=useState(false);
+useEffect(()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}},[db]);
+const up=fn=>setDB(p=>{const n=JSON.parse(JSON.stringify(p));fn(n);return n});
+const toast=(m,t)=>{setTm({m,t});setTimeout(()=>setTm(null),2600)};
+useEffect(()=>{const t=setInterval(()=>up(tick),9000);return()=>clearInterval(t)},[]);
+const me=db.users.find(u=>u.id===db.session);
+if(!me)return <Ctx.Provider value={{db,up,toast}}><Auth/>{tm&&<div className={'toast '+(tm.t||'')}>{tm.m}</div>}</Ctx.Provider>;
+const go=p=>{setPage(p);setOpen(false);window.scrollTo(0,0)},nav=NAV[me.role],cur=nav.find(n=>n[0]===page)||nav[0],V=VIEW[cur[0]],unread=db.notes.filter(n=>(n.uid===me.id||n.uid==='all'||(me.role==='admin'&&n.uid==='admin'))&&!n.read.includes(me.id)).length;
+return <Ctx.Provider value={{db,up,toast,me,go}}><div className="app"><aside className={'side'+(open?' open':'')}><div className="brand"><I n="leaf" s={24}/>Smart Waste CSP</div>
+{nav.map(n=><button key={n[0]} className={'nav'+(cur[0]===n[0]?' on':'')} onClick={()=>go(n[0])}><I n={n[2]}/>{n[1]}</button>)}<button className="nav" onClick={()=>up(d=>{d.session=null})}><I n="out"/>Logout</button></aside>
+<div className={'scrim'+(open?' on':'')} onClick={()=>setOpen(false)}/>
+<main><header className="top"><button className="btn o s menu" onClick={()=>setOpen(true)} aria-label="Menu"><I n="menu"/></button><h2>{cur[1]}</h2><button className="btn o s" onClick={()=>go('notes')}><I n="bell"/>{unread}</button></header><div className="content"><V/></div></main></div>{tm&&<div className={'toast '+(tm.t||'')}>{tm.m}</div>}</Ctx.Provider>}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
